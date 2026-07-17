@@ -14,12 +14,30 @@ import ManageProducts from './pages/admin/ManageProducts';
 import ManageOrders from './pages/admin/ManageOrders';
 import ForgotPassword from './pages/ForgotPassword';
 
-// ✅ Scroll to top on every page change
 const ScrollToTop = () => {
   const { pathname } = useLocation();
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    // ✅ Scroll to top on every route change including back button
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   }, [pathname]);
+
+  useEffect(() => {
+    // ✅ Handle browser back/forward button specifically
+    const handlePopState = () => {
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }, 0);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   return null;
 };
 
@@ -30,17 +48,17 @@ function App() {
       <Navbar />
       <main className="flex-grow">
         <Routes>
-          <Route path="/"               element={<Home />} />
-          <Route path="/login"          element={<Login />} />
-          <Route path="/register"       element={<Register />} />
+          <Route path="/"                element={<Home />} />
+          <Route path="/login"           element={<Login />} />
+          <Route path="/register"        element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/cart"           element={<Cart />} />
-          <Route path="/checkout"       element={<Checkout />} />
-          <Route path="/orders"         element={<Orders />} />
-          <Route path="/product/:id"    element={<ProductDetail />} />
-          <Route path="/admin"          element={<Dashboard />} />
-          <Route path="/admin/products" element={<ManageProducts />} />
-          <Route path="/admin/orders"   element={<ManageOrders />} />
+          <Route path="/cart"            element={<Cart />} />
+          <Route path="/checkout"        element={<Checkout />} />
+          <Route path="/orders"          element={<Orders />} />
+          <Route path="/product/:id"     element={<ProductDetail />} />
+          <Route path="/admin"           element={<Dashboard />} />
+          <Route path="/admin/products"  element={<ManageProducts />} />
+          <Route path="/admin/orders"    element={<ManageOrders />} />
         </Routes>
       </main>
       <Footer />
