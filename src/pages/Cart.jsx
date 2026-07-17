@@ -95,7 +95,7 @@ const Cart = () => {
                   {item.product?.name}
                 </h3>
                 <p className="text-orange-500 font-medium text-sm">
-                  ₹{item.price}/kg
+                  ₹{item.price}
                 </p>
                 {/* Quantity Controls */}
                 <div className="flex items-center gap-2 mt-2">
@@ -111,7 +111,7 @@ const Cart = () => {
                     −
                   </button>
                   <span className="font-semibold text-gray-700 w-12 text-center text-sm">
-                    {item.quantity}kg
+                    {item.quantity}
                   </span>
                   <button
                     onClick={() =>
@@ -153,7 +153,7 @@ const Cart = () => {
             {cart.items.map((item) => (
               <div key={item._id} className="flex justify-between">
                 <span>
-                  {item.product?.name} ({item.quantity}kg)
+                  {item.product?.name} ({item.quantity})
                 </span>
                 <span>₹{(item.price * item.quantity).toFixed(2)}</span>
               </div>

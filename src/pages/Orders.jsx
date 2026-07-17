@@ -201,7 +201,7 @@ const Orders = () => {
                       {item.product?.name || "Product"}
                     </p>
                     <p className="text-gray-400 text-xs">
-                      {item.quantity}kg × ₹{item.price}
+                      {item.quantity} × ₹{item.price}
                     </p>
                   </div>
                   <p className="font-semibold text-gray-700">

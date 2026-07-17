@@ -234,7 +234,7 @@ const Checkout = () => {
             {cart.items.map((item) => (
               <div key={item._id} className="flex justify-between">
                 <span>
-                  {item.product?.name} ({item.quantity}kg)
+                  {item.product?.name} ({item.quantity})
                 </span>
                 <span>₹{(item.price * item.quantity).toFixed(2)}</span>
               </div>

@@ -73,7 +73,7 @@ const ProductCard = ({ product }) => {
 
         {/* Min Weight */}
         <p className="text-xs text-gray-400 mt-1">
-          Min order: {product.minWeight}kg
+          Min order: {product.minWeight || 1}
         </p>
 
         {/* Add to Cart Button */}
