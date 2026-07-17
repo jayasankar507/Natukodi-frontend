@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -13,24 +14,33 @@ import ManageProducts from './pages/admin/ManageProducts';
 import ManageOrders from './pages/admin/ManageOrders';
 import ForgotPassword from './pages/ForgotPassword';
 
+// ✅ Scroll to top on every page change
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+};
+
 function App() {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
+      <ScrollToTop />
       <Navbar />
       <main className="flex-grow">
         <Routes>
-          <Route path="/"                    element={<Home />} />
-          <Route path="/login"               element={<Login />} />
-          <Route path="/register"            element={<Register />} />
-          <Route path="/cart"                element={<Cart />} />
-          <Route path="/checkout"            element={<Checkout />} />
-          <Route path="/orders"              element={<Orders />} />
-          <Route path="/product/:id"         element={<ProductDetail />} />
-          <Route path="/admin"               element={<Dashboard />} />
-          <Route path="/admin/products"      element={<ManageProducts />} />
-          <Route path="/admin/orders"        element={<ManageOrders />} />
-          <Route path="/forgot-password"     element={<ForgotPassword />} />
-
+          <Route path="/"               element={<Home />} />
+          <Route path="/login"          element={<Login />} />
+          <Route path="/register"       element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/cart"           element={<Cart />} />
+          <Route path="/checkout"       element={<Checkout />} />
+          <Route path="/orders"         element={<Orders />} />
+          <Route path="/product/:id"    element={<ProductDetail />} />
+          <Route path="/admin"          element={<Dashboard />} />
+          <Route path="/admin/products" element={<ManageProducts />} />
+          <Route path="/admin/orders"   element={<ManageOrders />} />
         </Routes>
       </main>
       <Footer />

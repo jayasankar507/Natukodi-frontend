@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
-import { useAuth } from '../context/AuthContext';
-import toast from 'react-hot-toast';
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
+import toast from "react-hot-toast";
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
@@ -9,7 +9,7 @@ const ProductCard = ({ product }) => {
 
   const handleAddToCart = async () => {
     if (!user) {
-      toast.error('Please login to add items to cart');
+      toast.error("Please login to add items to cart");
       return;
     }
     await addToCart(product._id, 1);
@@ -18,14 +18,17 @@ const ProductCard = ({ product }) => {
 
   return (
     <div className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">
-
+     
+      {/* Product Image */}
       {/* Product Image */}
       <Link to={`/product/${product._id}`}>
-        <img
-          src={product.image || 'https://placehold.co/400x300?text=NatuKodi'}
-          alt={product.name}
-          className="w-full h-48 object-cover hover:scale-105 transition duration-300"
-        />
+        <div className="w-full h-52 bg-white overflow-hidden">
+          <img
+            src={product.image || "https://placehold.co/400x300?text=NatuKodi"}
+            alt={product.name}
+            className="w-full h-full object-contain hover:scale-105 transition duration-300"
+          />
+        </div>
       </Link>
 
       {/* Product Info */}
@@ -44,7 +47,7 @@ const ProductCard = ({ product }) => {
 
         {/* Description */}
         <p className="text-gray-500 text-sm mt-1 line-clamp-2">
-          {product.description || 'Fresh farm-raised country chicken'}
+          {product.description || "Fresh farm-raised country chicken"}
         </p>
 
         {/* Price */}
@@ -79,7 +82,7 @@ const ProductCard = ({ product }) => {
           disabled={product.stock === 0}
           className="mt-4 w-full bg-orange-500 text-white py-2 rounded-xl font-semibold hover:bg-orange-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {product.stock === 0 ? 'Out of Stock' : '🛒 Add to Cart'}
+          {product.stock === 0 ? "Out of Stock" : "🛒 Add to Cart"}
         </button>
       </div>
     </div>
